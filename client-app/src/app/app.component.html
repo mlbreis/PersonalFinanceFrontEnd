@@ -1,0 +1,58 @@
+<main class="layout">
+  <section class="card">
+    <h1>Login</h1>
+    <label>Email</label>
+    <input [(ngModel)]="login.email" />
+    <label>Senha</label>
+    <input [(ngModel)]="login.password" type="password" />
+    <button>Entrar</button>
+  </section>
+
+  <section class="card">
+    <h2>Usuario</h2>
+    <p><strong>{{ user.name }}</strong></p>
+    <p>{{ user.id }}</p>
+  </section>
+
+  <section class="card">
+    <h2>Nova movimentacao</h2>
+    <label>Categoria</label>
+    <input [(ngModel)]="transaction.category" />
+    <label>Descricao</label>
+    <input [(ngModel)]="transaction.description" />
+    <label>Valor</label>
+    <input [(ngModel)]="transaction.amount" type="number" />
+    <label>Vencimento</label>
+    <input [(ngModel)]="transaction.dueDate" type="date" />
+    <label>Tipo</label>
+    <select [(ngModel)]="transaction.type">
+      <option value="Receita">Receita</option>
+      <option value="Despesa">Despesa</option>
+    </select>
+    <button (click)="addTransaction()">Salvar</button>
+  </section>
+
+  <section class="card full">
+    <h2>Consulta de financas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Categoria</th>
+          <th>Descricao</th>
+          <th>Valor</th>
+          <th>Vencimento</th>
+          <th>Tipo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of transactions">
+          <td>{{ item.category }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.amount | currency:'BRL' }}</td>
+          <td>{{ item.dueDate }}</td>
+          <td>{{ item.type }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
